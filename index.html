@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plan your next adventure with your virtual travel partner." />
+  <title>WanderMate — Virtual Travel Partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> WanderMate</a>
+    <nav><a href="#discover">Discover</a><a href="#planner">Trip planner</a><a href="#packing">Packing list</a></nav>
+    <button class="btn btn-outline" id="clearTrip">Reset trip</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</p>
+        <h1>Travel more.<br><em>Worry less.</em></h1>
+        <p class="hero-text">Your friendly virtual travel partner to discover places, build an itinerary, and keep your trip organised.</p>
+        <a class="btn btn-primary" href="#planner">Plan my trip <span>→</span></a>
+        <div class="hero-stats"><div><strong>12+</strong><span>Destinations</span></div><div><strong>3 steps</strong><span>To your plan</span></div><div><strong>100%</strong><span>Your adventure</span></div></div>
+      </div>
+      <div class="hero-art"><div class="sun"></div><div class="art-card"><span class="art-tag">TRAVEL NOTES</span><div class="art-mountain"></div><div class="art-bottom"><strong>Find your somewhere.</strong><span>Make memories, not just plans.</span></div></div><div class="floating-stamp">✈<br><small>GO<br>EXPLORE</small></div></div>
+    </section>
+    <section class="section" id="discover">
+      <div class="section-heading"><div><p class="eyebrow">GET INSPIRED</p><h2>Where to next?</h2></div><p class="muted">Pick a destination to start building your trip.</p></div>
+      <div class="filters" id="filters"><button class="filter active" data-filter="All">All places</button><button class="filter" data-filter="Beach">Beach</button><button class="filter" data-filter="City">City</button><button class="filter" data-filter="Nature">Nature</button><button class="filter" data-filter="Adventure">Adventure</button></div>
+      <div class="destination-grid" id="destinationGrid"></div>
+    </section>
+    <section class="planner-section" id="planner">
+      <div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Your trip planner</h2></div><span class="saved-label" id="connectionStatus">Connecting to backend…</span></div>
+      <div class="planner-grid">
+        <form class="panel trip-form" id="tripForm">
+          <h3>Trip details</h3>
+          <label>Destination<input id="destination" placeholder="Choose or type a destination" required /></label>
+          <div class="two-col"><label>Start date<input id="startDate" type="date" required /></label><label>End date<input id="endDate" type="date" required /></label></div>
+          <div class="two-col"><label>Travellers<select id="travellers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></label><label>Travel style<select id="style"><option>Relaxed</option><option>Balanced</option><option>Adventure</option><option>Food & culture</option></select></label></div>
+          <label>Estimated total budget (₹)<input id="budget" type="number" min="0" placeholder="e.g. 50000" /></label>
+          <button class="btn btn-primary full" type="submit">Save trip details</button><p class="form-note" id="formMessage" aria-live="polite"></p>
+        </form>
+        <div class="panel itinerary-panel"><div class="panel-title"><h3>My itinerary</h3><button class="text-button" id="addDay">+ Add day</button></div><div id="itinerary" class="itinerary-list"></div><div class="empty-hint" id="emptyHint">Your itinerary is waiting for its first adventure. Add a day to begin!</div></div>
+      </div>
+      <div class="panel budget-panel">
+        <div><p class="eyebrow">KEEP TRACK</p><h3>Budget snapshot</h3><p class="muted small">Add expenses to see how your spending compares with your budget.</p></div>
+        <div class="budget-numbers"><div><span>Planned budget</span><strong id="budgetTotal">₹0</strong></div><div><span>Expenses added</span><strong id="spentTotal">₹0</strong></div><div><span>Remaining</span><strong id="remainingTotal">₹0</strong></div></div>
+        <div class="progress-track"><div id="budgetProgress"></div></div>
+        <form class="expense-form" id="expenseForm"><input id="expenseName" placeholder="Expense (e.g. hotel)" required /><input id="expenseAmount" type="number" min="1" placeholder="Amount ₹" required /><button class="btn btn-dark" type="submit">Add expense</button></form><ul id="expenseList" class="expense-list"></ul>
+      </div>
+    </section>
+    <section class="section packing-section" id="packing">
+      <div class="section-heading"><div><p class="eyebrow">DON'T FORGET THE IMPORTANT STUFF</p><h2>Packing checklist</h2></div><span class="saved-label" id="packingCount">0 items packed</span></div>
+      <div class="packing-layout"><div class="panel packing-panel"><div class="panel-title"><h3>My essentials</h3><button class="text-button" id="resetPacking">Reset list</button></div><div id="packingList" class="packing-list"></div><form id="packingForm" class="packing-add"><input id="newPackingItem" placeholder="Add your own item..." required /><button class="btn btn-dark">Add</button></form></div>
+      <aside class="travel-tip"><span class="tip-icon">✧</span><p class="eyebrow">A LITTLE TRAVEL WISDOM</p><h3>Leave room for the unexpected.</h3><p>Keep a little flexibility in your itinerary. Some of the best travel memories happen when you take the scenic route.</p></aside></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">✦</span> WanderMate</a><span>Made for curious minds and open roads.</span><span>© 2026 WanderMate</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
